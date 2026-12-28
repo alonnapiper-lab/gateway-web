@@ -1,0 +1,10 @@
+{
+ "wa": {
+  "price": 4.06,
+  "unit": "usdPerGallon",
+  "date": "2026-12-21",
+  "period": "week",
+  "place": "Washington",
+  "source": "U.S. Energy Information Administration"
+ }
+}

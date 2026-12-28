@@ -1,0 +1,40 @@
+name: Gas averages
+
+# Every Tuesday, saves the newest official average gas prices (WA weekly from
+# the U.S. EIA, Vancouver monthly from Statistics Canada) to
+# data/gas-averages.json, which Gateway reads as a starting guess.
+on:
+  schedule:
+    - cron: "17 18 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  averages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tools/gas-averages.test.mjs
+      - run: node tools/gas-averages.mjs data/gas-averages.json
+      - name: Save if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/gas-averages.json && git ls-files --error-unmatch data/gas-averages.json >/dev/null 2>&1; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gas-averages.json
+          git commit -m "Gas averages $(date -u +%Y-%m-%d)"
+          git push
+          # Pushes from this workflow may not start a Pages build by themselves.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
