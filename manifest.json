@@ -1,0 +1,18 @@
+{
+    "name": "Gateway",
+    "short_name": "Gateway",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#0E2A47",
+    "theme_color": "#0E2A47",
+    "description": "Border wait times, walking across, and help for walkers at the Blaine and Lynden crossings.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}
